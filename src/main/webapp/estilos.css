@@ -24,3 +24,9 @@ footer{
 a{
 	margin: 0px 10px 0px 0px;
 }
+
+@media screen and (max-width:599px){
+	header, footer{
+		display: none;
+	}
+}

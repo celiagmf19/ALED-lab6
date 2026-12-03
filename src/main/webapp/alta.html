@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		  <link rel="stylesheet" href="estilos.css">
+		  <script type="text/javascript">
+		  		function validar(){
+		  			let numero, letra, letras, formato;
+		  			letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+		  			formato = /^\d{8}[a-zA-Z]$/;
+		  			const campoDni = document.forms["formulario"]["dni"];
+		  			const dni = campoDni.value.trim().toUpperCase();
+		  			if(formato.test(dni)){
+			  			numero = dni.substr(0, dni.length-1);
+			  			letra = dni.substr(dni.length-1, 1);
+			  			numero = numero % 23;
+			  			letras=letras.substring(numero, numero+1);
+			  			if (letras!=letra) {
+				  			alert("Letra errónea");
+				  			return false;
+			  			}
+			  			else
+			  				return true;
+			  			}
+			  			else{
+			  				alert("Formato erróneo");
+			  			return false;
+		  			}
+		  		}
+		  		
+		  </script>
+	</head>
+	<body>
+		<header>
+			<table>
+					<td> <img alt="" src="logo.png"> </td>
+					<td> <h1>Gestión hospitalaria</h1> </td>
+			</table>
+		</header>
+		<nav>
+			<a href="index.html">Inicio</a>
+			<a href="alta.html">Alta</a>
+			<a href="baja.html">Baja</a>
+			<a href="consulta.html">Consulta</a>
+		</nav>
+		<section>
+			<h1>Alta</h1>
+			<form name="formulario" action="alta" method="POST" onsubmit="return validar()">
+				<table>
+					<tr>
+						<td>Nombre:</td>
+						<td><input type="text" name="nombre"></td>
+					</tr>
+					<tr>
+						<td>Apellidos:</td>
+						<td><input type="text" name="apellidos"></td>
+					</tr>
+					<tr>
+						<td>DNI:</td>
+						<td><input type="text" name="dni"></td>
+					</tr>
+					<tr>
+						<td colspan="2"><input type="submit" value="Submit"></td>
+					</tr>
+				</table>
+			</form>
+		</section>
+		
+		<footer>
+		Celia García de Muro Fernández. Enviar email a <a href="mailto:celia.garciademurof@alumnnos.upm.es">celia.garciademurof@alumnos.upm.es</a>
+		</footer>
+	</body>
+</html>
